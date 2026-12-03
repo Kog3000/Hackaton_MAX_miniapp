@@ -1,0 +1,96 @@
+/* ---------- поиск, чипы ---------- */
+.searchbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 48px;
+  background: var(--field);
+  border: 1px solid var(--field);
+  border-radius: 16px;
+  color: rgba(var(--slate), 0.8);
+}
+
+.search input {
+  flex: 1;
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.search input::placeholder {
+  color: rgba(var(--slate), 0.8);
+}
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  border: 1px solid var(--field);
+  background: var(--field);
+  display: grid;
+  place-items: center;
+  color: rgba(var(--slate), 0.8);
+  cursor: pointer;
+  flex: none;
+}
+
+.icon-btn--plain {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chips--wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.chip {
+  flex: none;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(var(--slate), 0.4);
+  background: transparent;
+  color: rgba(var(--slate), 0.8);
+  font-size: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip--on,
+.chip:has(input:checked) {
+  background: var(--blue-soft);
+  border-color: var(--blue-soft);
+  color: var(--blue);
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}

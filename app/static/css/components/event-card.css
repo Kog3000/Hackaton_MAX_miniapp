@@ -1,0 +1,252 @@
+/* ---------- карточки списка (макет 2) ---------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 22px 0 14px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1.5px solid rgba(var(--slate), 0.2);
+  border-radius: 20px;
+  padding: 19px;
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  gap: 19px;
+  align-items: center;
+}
+
+.card__open {
+  display: contents;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:active {
+  background: var(--surface);
+}
+
+.card__tile {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--blue);
+  align-self: start;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.card__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__body {
+  min-width: 0;
+  display: grid;
+  gap: 0;
+}
+
+.card__title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.card__sub {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(var(--slate), 0.7);
+  margin-top: 3px;
+}
+
+.card__chevron {
+  color: rgba(var(--slate), 0.7);
+  align-self: center;
+}
+
+/* строка списка без плитки: редакторы, журнал правок */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid rgba(var(--slate), 0.2);
+  border-radius: 20px;
+}
+
+.row__body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.row__title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.row__sub {
+  font-size: 15px;
+  color: rgba(var(--slate), 0.7);
+  margin-bottom: 10px;
+}
+
+/* переключатель уведомлений */
+.switch {
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  padding: 3px;
+  flex: none;
+  background: rgba(var(--slate), 0.25);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.switch--on {
+  background: var(--blue);
+  justify-content: flex-end;
+}
+
+.switch__dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  display: block;
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+}
+
+.tag {
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 40px;
+  background: var(--tag);
+  color: rgba(var(--slate), 0.7);
+}
+
+.tag--free {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.tag--test {
+  background: transparent;
+  border: 1.5px dashed var(--line);
+}
+
+/* полоса окна записи */
+.strip {
+  display: grid;
+  gap: 10px;
+  margin-top: 21px;
+}
+
+.strip__track {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: #d6dae2;
+  overflow: hidden;
+}
+
+.strip__open {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: #475578;
+  min-width: 6px;
+}
+
+/* запись ещё не открылась — полоску не рисуем, только подпись */
+.strip--soon .strip__track {
+  display: none;
+}
+
+/* закрытая запись — пустая серая дорожка, без тёмного отрезка */
+.strip--closed .strip__open {
+  display: none;
+}
+
+.strip__now,
+.strip__event {
+  display: none;
+}
+
+.strip__label {
+  font-size: 15px;
+  line-height: 1.35;
+  color: rgba(var(--slate), 0.7);
+}
+
+.strip--large {
+  background: transparent;
+  border: 1.5px solid var(--line-soft);
+  border-radius: 20px;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.strip--large .strip__track {
+  height: 6px;
+  border-radius: 3px;
+}
+
+.strip__legend {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+}
+
+.strip__legend div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.strip__legend dt {
+  color: var(--muted);
+}
+
+.strip__legend dd {
+  margin: 0;
+  font-weight: 500;
+}

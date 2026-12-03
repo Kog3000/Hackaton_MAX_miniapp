@@ -1,0 +1,105 @@
+/* ---------- профиль (макет 5) ---------- */
+.profile__top {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0 0 26px 26px;
+  padding: calc(26px + env(safe-area-inset-top)) 20px 26px;
+  margin-bottom: 22px;
+}
+
+.profile__head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profile__ava {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--muted-2);
+  flex: none;
+}
+
+.profile__name {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.profile__gear {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.profile__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 26px;
+  background: #1a2540;
+  border-radius: 20px;
+  padding: 16px 8px;
+}
+
+.profile__stats div {
+  text-align: center;
+}
+
+.profile__stats b {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.profile__stats span {
+  font-size: 14px;
+  color: #8e99b4;
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0 20px;
+  display: grid;
+}
+
+.menu li+li a {
+  border-top: 1px solid var(--line-soft);
+}
+
+.menu a {
+  width: 100%;
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--muted);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.menu .menu__icon {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.menu .menu__hint {
+  color: var(--muted-2);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

@@ -1,0 +1,128 @@
+/* ---------- карточка события (макет 4) ---------- */
+.cover {
+  position: relative;
+  height: 258px;
+  background: linear-gradient(150deg, #22346b, #0f1730);
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover__bar {
+  position: absolute;
+  top: calc(18px + env(safe-area-inset-top));
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cover__btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  border: 0;
+  background: rgba(243, 246, 249, 0.92);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.cover__btn--on {
+  background: var(--blue);
+  color: #fff;
+}
+
+.sheet {
+  position: relative;
+  margin-top: -26px;
+  background: var(--bg);
+  border-radius: 26px 26px 0 0;
+  padding: 24px 20px 0;
+}
+
+.detail h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 18px 0 16px;
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.fact {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.fact svg {
+  color: var(--muted);
+  flex: none;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.block-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 26px 0 14px;
+  color: var(--ink);
+}
+
+.ticks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ticks li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.ticks svg {
+  color: var(--muted);
+  flex: none;
+  margin-top: 3px;
+}
+
+.source {
+  font-size: 14px;
+  color: var(--muted-2);
+  margin-top: 22px;
+  line-height: 1.5;
+}
+
+.notice {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--blue-soft);
+  color: var(--ink-soft);
+  font-size: 15px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}

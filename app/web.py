@@ -65,7 +65,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
-templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+templates = Jinja2Templates(directory=str(BASE_DIR))
 
 
 # ---------- формат ----------
@@ -246,7 +246,7 @@ async def root(request: Request):
     next_url = request.query_params.get("next") or "/home"
     session = read_session(session_token(request))
     ready = f"{next_url}?s={quote(session_token(request))}" if session else ""
-    return templates.TemplateResponse(request, "auth.html", {"dev": config.ALLOW_DEV_AUTH, "next_url": next_url, "ready": ready})
+    return templates.TemplateResponse(request, "components/auth/auth.html", {"dev": config.ALLOW_DEV_AUTH, "next_url": next_url, "ready": ready})
 
 
 @app.post("/auth")
@@ -356,7 +356,7 @@ async def diag():
 @app.get("/onboarding", response_class=HTMLResponse)
 async def onboarding(request: Request, user: dict = User):
     back_url = request.query_params.get("from") or "/home"
-    return page(request, "onboarding.html", user, mode=request.query_params.get("mode", "first"),
+    return page(request, "components/onboarding/onboarding.html", user, mode=request.query_params.get("mode", "first"),
                 back_url=back_url if back_url.startswith("/") else "/home")
 
 
@@ -387,7 +387,7 @@ async def home(request: Request, user: dict = User):
     benefits = [i for i in feed["benefits"] if fits(i)]
     registrations = [i for i in feed["registrations"] if fits(i)]
     return page(
-        request, "home.html", user,
+        request, "components/home/home.html", user,
         benefits=benefits[:3], events=registrations,
         query=query, topic=topic, empty=not benefits and not registrations,
     )
@@ -403,13 +403,13 @@ async def catalog(request: Request, user: dict = User):
         items = [i for i in items
                  if query in " ".join(str(i.get(k) or "") for k in ("title", "venue", "district")).lower()]
     items.sort(key=lambda i: i["date"] if i["kind"] == "benefit" else i["starts_at"].date())
-    return page(request, "catalog.html", user, items=items, filter=flt, query=query,
+    return page(request, "components/catalog/catalog.html", user, items=items, filter=flt, query=query,
                 query_string=str(request.url.query))
 
 
 @app.get("/filters", response_class=HTMLResponse)
 async def filters(request: Request, user: dict = User):
-    return page(request, "filters.html", user, filter=query_filter(request))
+    return page(request, "components/filters/filters.html", user, filter=query_filter(request))
 
 
 @app.post("/subscribe")
@@ -437,7 +437,7 @@ async def favorites(request: Request, user: dict = User):
     def when(item: dict):
         return item["date"] if item["kind"] == "benefit" else item["starts_at"].date()
 
-    return page(request, "favorites.html", user, items=sorted(windows + benefits, key=when))
+    return page(request, "components/favorites/favorites.html", user, items=sorted(windows + benefits, key=when))
 
 
 @app.post("/favorite/benefit/{rule_id}")
@@ -456,14 +456,14 @@ async def favorite_benefit(rule_id: int, day: str = Form(""), on: str = Form("1"
 @app.get("/item/{key}", response_class=HTMLResponse)
 async def item(request: Request, key: str, user: dict = User):
     if key.startswith("w") and key[1:].isdigit():
-        data, template = await services.get_window(int(key[1:]), user), "item_window.html"
+        data, template = await services.get_window(int(key[1:]), user), "components/item_window/item_window.html"
     elif key.startswith("b") and key[1:].partition(":")[0].isdigit():
         rule_id, _, day = key[1:].partition(":")
-        data, template = await services.get_benefit(int(rule_id), day or None, user), "item_benefit.html"
+        data, template = await services.get_benefit(int(rule_id), day or None, user), "components/item_benefit/item_benefit.html"
     else:
-        data, template = None, "not_found.html"
+        data, template = None, "components/not_found/not_found.html"
     if not data:
-        return page(request, "not_found.html", user)
+        return page(request, "components/not_found/not_found.html", user)
     return page(request, template, user, item=data, bot_username=config.BOT_USERNAME)
 
 
@@ -487,7 +487,7 @@ async def register(window_id: int, next_url: str = Form("/home"), user: dict = U
 
 @app.get("/profile", response_class=HTMLResponse)
 async def profile(request: Request, user: dict = User):
-    return page(request, "profile.html", user,
+    return page(request, "components/profile/profile.html", user,
                 subscriptions=await services.list_subscriptions(user["id"]),
                 reminders=await services.list_reminders(user["id"]),
                 visited=await services.list_reminders(user["id"], past=True))
@@ -495,12 +495,12 @@ async def profile(request: Request, user: dict = User):
 
 @app.get("/profile/help", response_class=HTMLResponse)
 async def profile_help(request: Request, user: dict = User):
-    return page(request, "help.html", user)
+    return page(request, "components/help/help.html", user)
 
 
 @app.get("/profile/visited", response_class=HTMLResponse)
 async def profile_visited(request: Request, user: dict = User):
-    return page(request, "visited.html", user, items=await services.list_reminders(user["id"], past=True))
+    return page(request, "components/visited/visited.html", user, items=await services.list_reminders(user["id"], past=True))
 
 
 @app.post("/alerts/mute/{window_id}")
@@ -511,12 +511,12 @@ async def mute(window_id: int, muted: str = Form("1"), user: dict = User):
 
 @app.get("/profile/alerts", response_class=HTMLResponse)
 async def alerts(request: Request, user: dict = User):
-    return page(request, "alerts.html", user, items=await services.list_reminders(user["id"]))
+    return page(request, "components/alerts/alerts.html", user, items=await services.list_reminders(user["id"]))
 
 
 @app.get("/profile/about", response_class=HTMLResponse)
 async def about(request: Request, user: dict = User):
-    return page(request, "about.html", user)
+    return page(request, "components/about/about.html", user)
 
 
 @app.post("/demo")
@@ -532,17 +532,17 @@ async def admin_home(request: Request, user: dict = Admin):
     section = request.query_params.get("section", "windows")
     scope = request.query_params.get("scope", "active")
     items = await services.admin_windows(scope) if section == "windows" else await services.admin_rules()
-    return page(request, "admin.html", user, stats=await services.admin_stats(), section=section, scope=scope, items=items)
+    return page(request, "components/admin/admin.html", user, stats=await services.admin_stats(), section=section, scope=scope, items=items)
 
 
 @app.get("/admin/log", response_class=HTMLResponse)
 async def admin_log(request: Request, user: dict = Admin):
-    return page(request, "admin_log.html", user, entries=await services.audit_log())
+    return page(request, "components/admin_log/admin_log.html", user, entries=await services.audit_log())
 
 
 @app.get("/admin/people", response_class=HTMLResponse)
 async def admin_people(request: Request, user: dict = Chief):
-    return page(request, "admin_people.html", user, editors=await services.list_editors())
+    return page(request, "components/admin_people/admin_people.html", user, editors=await services.list_editors())
 
 
 @app.post("/admin/people")
@@ -582,7 +582,7 @@ async def admin_probe_rule(user: dict = Admin):
 async def admin_window_form(request: Request, window_id: int | None = None, user: dict = Admin):
     current = await services.admin_window(window_id) if window_id else None
     reach, total = await services.reach_counts(current)
-    return page(request, "admin_window.html", user, item=current, venues=await services.list_venues(),
+    return page(request, "components/admin_window/admin_window.html", user, item=current, venues=await services.list_venues(),
                 reach=reach, total=total)
 
 
@@ -629,7 +629,7 @@ async def admin_rule_form(request: Request, rule_id: int | None = None, user: di
     current = await services.admin_rule(rule_id) if rule_id else None
     if current:
         current["next_date"] = next(iter(domain.occurrences(current["weekday"], current["nth"], domain.today_msk(), 62)), None)
-    return page(request, "admin_rule.html", user, item=current, venues=await services.list_venues())
+    return page(request, "components/admin_rule/admin_rule.html", user, item=current, venues=await services.list_venues())
 
 
 @app.post("/admin/rule")

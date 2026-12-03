@@ -1,0 +1,128 @@
+/* Aperio. Все значения — из макетов команды: палитра снята пипеткой, метрики промерены по экранам 390×844. */
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/static/fonts/Gilroy-Regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/static/fonts/Gilroy-Medium.woff') format('woff');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/static/fonts/Gilroy-Bold.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #fafbfd;
+  --surface: #f3f6f9;
+  --line: #d6dae2;
+  --line-soft: #e3e7ee;
+  --ink: #0c1427;
+  --ink-soft: #1a2233;
+  --muted: #697592;
+  --muted-2: #98a1b3;
+  --blue: #264ffc;
+  --blue-press: #1c3fd8;
+  --blue-soft: #ebf1fe;
+  --bar: #475578;
+  --tag: #ebeff6;
+  --field: #e6ebf3;
+  --slate: 71, 85, 120;
+  /* #475578 для прозрачных вариантов */
+  --danger: #d4443c;
+  --font: 'Gilroy', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+
+h2 {
+  font-size: 19px;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.screen {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 22px 20px calc(110px + env(safe-area-inset-bottom));
+}
+
+.screen--flush {
+  padding: 0 0 calc(110px + env(safe-area-inset-bottom));
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}

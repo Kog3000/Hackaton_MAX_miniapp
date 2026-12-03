@@ -1,0 +1,35 @@
+/* ---------- иконки как маски, чтобы наследовать цвет ---------- */
+.ic {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: var(--ic) center/contain no-repeat;
+  mask: var(--ic) center/contain no-repeat;
+  flex: none;
+}
+
+.ic--sm {
+  width: 18px;
+  height: 18px;
+}
+
+.ic--lg {
+  width: 26px;
+  height: 26px;
+}
+
+.ic--xl {
+  width: 34px;
+  height: 34px;
+}
+
+.ic--back {
+  transform: rotate(180deg);
+  margin-left: -3px;
+}
+
+.ic--x {
+  width: 16px;
+  height: 16px;
+}

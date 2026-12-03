@@ -1,0 +1,72 @@
+/* ---------- состояния ---------- */
+.skeleton {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.skeleton__row {
+  height: 96px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--bg), var(--surface), var(--bg));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+  border: 1.5px solid var(--line-soft);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.state {
+  text-align: center;
+  padding: 34px 12px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.state__title {
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.state__text {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 38ch;
+}
+
+.state .btn {
+  width: auto;
+  margin-top: 8px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(102px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: calc(100% - 40px);
+  width: max-content;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  z-index: 30;
+  animation: rise 0.2s ease-out;
+}
+
+.toast--error {
+  background: var(--danger);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
