@@ -1,3 +1,5 @@
+<img width="1920" height="960" alt="Aperio" src="https://github.com/user-attachments/assets/ae31beaf-17b4-4e3f-a62f-97c9158cb5e0" />
+
 # Aperio | Бесплатные мероприятия
 
 Чат-бот и мини-приложение в MAX. Трек «Досуг и развлечения».
